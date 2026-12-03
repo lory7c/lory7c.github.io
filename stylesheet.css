@@ -201,8 +201,15 @@ a {
   font-weight: 300;
 }
 
-.name-cn {
-  font-size: 0.9em;
+.name-signature {
+  display: inline-block;
+  width: 2.5em;
+  height: auto;
+  vertical-align: middle;
+}
+
+[data-theme="dark"] .name-signature {
+  filter: invert(1);
 }
 
 .sidebar-role {
