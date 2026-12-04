@@ -15,9 +15,12 @@
   <link rel="canonical" href="https://lory7c.github.io/">
   <link rel="icon" type="image/jpeg" sizes="64x64" href="images/github-avatar-favicon.jpg?v=20261020">
   <script src="assets/js/theme.js?v=20261020"></script>
-  <link rel="stylesheet" href="stylesheet.css?v=20261204-signature-v3">
+  <link rel="stylesheet" href="stylesheet.css?v=20261204-compact-tabs">
   <link rel="stylesheet" href="assets/css/theme.css?v=20261020-hkust-dark-white">
   <script src="assets/js/bio-typewriter.js?v=20261020" defer></script>
+  <script src="assets/js/life-photos.js?v=20261204-scenery" defer></script>
+  <script src="assets/js/life-drawer.js?v=20261204" defer></script>
+  <script src="assets/js/life-album.js?v=20261204-scenery" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -513,6 +516,57 @@
     </div>
   </main>
 
+  <button class="life-toggle" id="life-toggle" type="button" aria-label="Open Life album" aria-expanded="false" aria-controls="life-drawer" title="Open Life album">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h4l2-2h4l2 2h4v14H4Z"></path><circle cx="12" cy="12" r="4"></circle></svg>
+    <span>Life</span>
+    <svg class="life-toggle-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>
+  </button>
+
+  <dialog class="life-drawer" id="life-drawer" aria-labelledby="life-drawer-title">
+    <header class="life-drawer-header">
+      <h2 id="life-drawer-title">Life</h2>
+      <span class="life-count" aria-live="polite" hidden></span>
+      <button class="life-drawer-close" type="button" aria-label="Close Life album"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </header>
+    <div class="life-categories" role="group" aria-label="Choose a Life category">
+      <button type="button" data-life-category="football" aria-pressed="true" aria-controls="life-gallery">Football</button>
+      <button type="button" data-life-category="music" aria-pressed="false" aria-controls="life-gallery">Music</button>
+      <button type="button" data-life-category="films" aria-pressed="false" aria-controls="life-gallery">Films</button>
+      <button type="button" data-life-category="scenery" aria-pressed="false" aria-controls="life-gallery">Scenery</button>
+    </div>
+    <div class="life-panel">
+      <section class="life-section-intro" aria-labelledby="life-category-title">
+        <h3 id="life-category-title">Football</h3>
+        <p>From captaining my school team to following Spurs, football has been part of my life for years.</p>
+      </section>
+      <div class="life-empty">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h4l2-2h4l2 2h4v14H4Z"></path><circle cx="12" cy="12" r="4"></circle></svg>
+        <p>Photos coming soon.</p>
+      </div>
+      <div class="life-grid" id="life-gallery" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog class="life-viewer" id="life-viewer" aria-label="Life photo and video viewer">
+    <div class="life-viewer-inner">
+      <div class="life-viewer-toolbar">
+        <span class="life-viewer-title">Life</span>
+        <span class="life-viewer-count" aria-live="polite"></span>
+        <button class="life-close" type="button" aria-label="Close media viewer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <figure class="life-viewer-figure">
+        <img class="life-viewer-image" alt="">
+        <video class="life-viewer-video" controls playsinline preload="none" hidden aria-label="Football video"></video>
+        <figcaption class="life-viewer-caption" hidden></figcaption>
+      </figure>
+      <p class="life-viewer-error" role="status" hidden>This photo or video could not be loaded.</p>
+      <div class="life-viewer-navigation">
+        <button class="life-previous" type="button" aria-label="Previous moment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg></button>
+        <button class="life-next" type="button" aria-label="Next moment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="landscape-footer" aria-label="Footer">
     <div class="landscape-content">
       <h2>Keep Exploring</h2>
@@ -641,6 +695,16 @@
       window.addEventListener('scroll', updateFloatingControls, { passive: true });
       window.addEventListener('resize', updateFloatingControls);
       window.addEventListener('resize', updatePublicationWindow);
+      if (window.ResizeObserver) {
+        let publicationLayoutWidth = 0;
+        new ResizeObserver(function (entries) {
+          const width = entries[0].contentRect.width;
+          if (Math.abs(width - publicationLayoutWidth) > 0.5) {
+            publicationLayoutWidth = width;
+            updatePublicationWindow();
+          }
+        }).observe(document.querySelector('.content-column'));
+      }
       updateFloatingControls();
       updatePublicationWindow();
       if (document.fonts && document.fonts.ready) {
