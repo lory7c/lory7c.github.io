@@ -150,31 +150,6 @@ My longer-term goal is to understand **environment–verifier–memory co-evolut
 </div>
 
 <div class="paper-card">
-<a class="paper-thumb paper-thumb--image" href="/files/cordon_mas.pdf" aria-label="Open the CORDON-MAS paper PDF"><img src="/images/cordon-mas-framework.png" alt="CORDON-MAS extractor, auditor, gate, and synthesizer information-flow architecture" width="1218" height="562" loading="lazy" decoding="async"></a>
-<div class="paper-content">
-<div class="paper-title"><a href="https://arxiv.org/abs/2605.26754">Cordon-MAS: Defending RAG against Knowledge Poisoning via Information-Flow Control</a></div>
-<div class="paper-authors"><strong>Zhe Yu*</strong>, Wenpeng Xing*, Gaolei Li, Shuguang Xiong, Hongzhi Wang, Xuyang Teng, Meng Han</div>
-<div class="paper-desc">A multi-agent compartmentalized defense that enforces the Cordon Principle architecturally, reducing knowledge-poisoning attack success rate by 92.4%.</div>
-<div class="paper-meta">
-<span class="paper-badge under-review">To be submitted to ICLR 2027</span>
-<span class="paper-links"><a href="/files/cordon_mas.pdf">[PDF]</a> <a href="https://arxiv.org/abs/2605.26754">[arXiv]</a></span>
-</div>
-</div>
-</div>
-
-<div class="paper-card">
-<a class="paper-thumb paper-thumb--image" href="/files/fingerprint_vector.pdf" aria-label="Open the Fingerprint Vector paper PDF"><img src="/images/fingerprint-vector-framework.png" alt="Fingerprint Vector model fingerprint construction and verification process" width="1088" height="552" loading="lazy" decoding="async"></a>
-<div class="paper-content">
-<div class="paper-title">Fingerprint Vector: Enabling Scalable and Efficient Model Fingerprint Transfer via Vector Addition</div>
-<div class="paper-authors">Zhenhua Xu, Qichen Liu, Zhebo Wang, <strong>Zhe Yu</strong>, Xixiang Zhao, Wenpeng Xing, Dezhang Kong, Mohan Li, Meng Han</div>
-<div class="paper-desc">Enables scalable and efficient model fingerprint transfer via vector addition for ownership verification.</div>
-<div class="paper-meta">
-<span class="paper-badge under-review">Under review at ARR (October 2026)</span>
-</div>
-</div>
-</div>
-
-<div class="paper-card">
 <a class="paper-thumb paper-thumb--image" href="https://arxiv.org/abs/2604.05358" aria-label="Open the LatentAudit paper on arXiv"><img src="/images/latent-audit-framework.png" alt="LatentAudit white-box faithfulness monitor with optional verifiable deployment" width="980" height="416" loading="lazy" decoding="async"></a>
 <div class="paper-content">
 <div class="paper-title"><a href="https://arxiv.org/abs/2604.05358">LatentAudit: Real-Time White-Box Faithfulness Monitoring for Retrieval-Augmented Generation with Verifiable Deployment</a></div>
@@ -196,19 +171,6 @@ My longer-term goal is to understand **environment–verifier–memory co-evolut
 <div class="paper-meta">
 <span class="paper-badge under-review">Under review at MICCAI 2026</span>
 <span class="paper-links"><a href="https://arxiv.org/abs/2604.05348">[arXiv]</a></span>
-</div>
-</div>
-</div>
-
-<div class="paper-card">
-<a class="paper-thumb paper-thumb--image" href="/files/zkfpe.pdf" aria-label="Open the ZK-FPE paper PDF"><img src="/images/zkfpe-framework.png" alt="ZK-FPE fingerprint injection, zero-knowledge proving, registry, and two-step verification" width="1078" height="632" loading="lazy" decoding="async"></a>
-<div class="paper-content">
-<div class="paper-title">ZK-FPE: Blockchain-Verifiable Model Fingerprinting with Zero-Knowledge Privacy for Ownership Attribution</div>
-<div class="paper-authors">Zhiguo Ma*, <strong>Zhe Yu</strong>, Wenpeng Xing, Yourong Chen, Meng Han</div>
-<div class="paper-desc">Combines zero-knowledge proofs and blockchain to build verifiable model ownership attribution while preserving privacy.</div>
-<div class="paper-meta">
-<span class="paper-badge accepted">Accepted at ACM TURC 2026</span>
-<span class="paper-links"><a href="https://www.acmturc.com/2026/cn/callforpaper.html">[CFP]</a></span>
 </div>
 </div>
 </div>

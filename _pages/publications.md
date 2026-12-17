@@ -36,15 +36,11 @@
    Zhe Yu (Co-first Author)  
    Status: Under Review at ARR / EMNLP
 
-8. **CORDON-MAS: Defending RAG against Knowledge Poisoning via Information-Flow Control**<br>
-   Zhe Yu (Co-first Author)  
-   Status: Under Review at ARR / EMNLP
-
-9. **Composition Collapse: Stable Factual Knowledge Does Not Imply Compositional Reasoning**<br>
+8. **Composition Collapse: Stable Factual Knowledge Does Not Imply Compositional Reasoning**<br>
     Zhe Yu (Co-first Author)  
     Status: Under Review at ARR / EMNLP
 
-10. **From Retinal Evidence to Safe Decisions: RETINA-SAFE and ECRT for Hallucination Risk Triage in Medical LLMs**<br>
+9. **From Retinal Evidence to Safe Decisions: RETINA-SAFE and ECRT for Hallucination Risk Triage in Medical LLMs**<br>
     Zhe Yu (Co-first Author)  
     Status: Under Review at MICCAI 2026
 
@@ -52,15 +48,7 @@
 
 ## Co-author
 
-11. **ZK-FPE: Blockchain-Verifiable Model Fingerprinting with Zero-Knowledge Privacy for Ownership Attribution**<br>
-    Wenpeng Xing (First Author), Zhe Yu (Second Author)  
-    Status: Accepted at ACM TURC 2026 · [[CFP]](https://www.acmturc.com/2026/cn/callforpaper.html) · [[PDF]](../files/zkfpe.pdf)
-
-12. **Fingerprint Vector: Enabling Scalable and Efficient Model Fingerprint Transfer via Vector Addition**<br>
-    Zhe Yu (Co-author)  
-    Status: Under Review at ARR / EMNLP · [[PDF]](../files/fingerprint_vector.pdf)
-
-13. **ZK-VOT: Establishing On-Chain/Off-Chain Mutual Trust via Zero-Knowledge Verifiable Oracle Transmission**<br>
+10. **ZK-VOT: Establishing On-Chain/Off-Chain Mutual Trust via Zero-Knowledge Verifiable Oracle Transmission**<br>
     Zhe Yu (Co-author)  
     Status: Submitted to WASA 2026
 
@@ -71,6 +59,6 @@
 | Category | Count |
 |---|---|
 | First Author | 3 |
-| Co-first Author | 7 |
-| Co-author | 3 |
-| **Total** | **13** |
+| Co-first Author | 6 |
+| Co-author | 1 |
+| **Total** | **10** |

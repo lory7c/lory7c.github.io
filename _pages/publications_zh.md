@@ -66,22 +66,7 @@
 
 ---
 
-### 5. CORDON-MAS
-
-| 项目 | 内容 |
-|---|---|
-| **英文标题** | CORDON-MAS: Defending RAG against Knowledge Poisoning via Information-Flow Control |
-| **中文标题** | CORDON-MAS：基于信息流控制的 RAG 知识投毒防御 |
-| **作者** | Zhe Yu*, Wenpeng Xing*, Gaolei Li, Shuguang Xiong, Hongzhi Wang, Xuyang Teng, Meng Han |
-| **机构** | Binjiang Institute of Zhejiang University (IFRC Lab), Zhejiang University, Shanghai Jiao Tong University, Zhejiang Lab, Harbin Institute of Technology, Hangzhou Dianzi University |
-| **发表** | Under review at **ARR / EMNLP** |
-| **论文内容（一句话）** | 发现 RAG 投毒防御的深层漏洞——模型能检测矛盾证据却仍执行投毒主张（监控–控制差距），提出"隔离原则"并通过多智能体架构（提取器-审计器-门-合成器）实现信息流隔离，将投毒攻击成功率降低 92.4%。 |
-| **核心贡献** | • 识别并实证验证 RAG 安全中的监控–控制差距：检测矛盾≠行动安全。<br>• 提出 Cordon 原则：任何能进行最终自然语言合成的智能体不得访问不可信的自然语言证据。<br>• 设计非对称记忆权限的多智能体架构，通过脏读隔离、声明-only 通信和认证合成三层可证伪不变量实现该原则。 |
-| **实验效果** | 在 5 个 BEIR 数据集上，CORDON-MAS 将攻击成功率（ASR）从 Vanilla RAG 的 **27.5%** 降至 **2.1%**，相对降低 **92.4%**；独立种子 123 复现平均 ASR 仅 **0.8%**；消融实验显示 Auditor 为最关键组件（移除后 ASR 增加 **4–16×**）。 |
-
----
-
-### 6. Composition Collapse
+### 5. Composition Collapse
 
 | 项目 | 内容 |
 |---|---|
@@ -98,7 +83,7 @@
 
 ## 二、表示–行动分离主线
 
-### 7. Knowing Is Not Acting
+### 6. Knowing Is Not Acting
 
 | 项目 | 内容 |
 |---|---|
@@ -113,7 +98,7 @@
 
 ---
 
-### 8. Whose Thoughts?
+### 7. Whose Thoughts?
 
 | 项目 | 内容 |
 |---|---|
@@ -130,7 +115,7 @@
 
 ## 三、医学场景落地
 
-### 9. RETINA-SAFE
+### 8. RETINA-SAFE
 
 | 项目 | 内容 |
 |---|---|
@@ -153,8 +138,7 @@
 | 2 | Attribution Blind Spot | RAG 归因检测 | ARR / EMNLP |
 | 3 | FIDES | RAG 忠实解码 | ARR / EMNLP |
 | 4 | Detecting Is Not Resolving | RAG 监控–控制差距 | ARR / EMNLP |
-| 5 | CORDON-MAS | RAG 投毒防御 | ARR / EMNLP |
-| 6 | Composition Collapse | 组合推理评估 | ARR / EMNLP |
-| 7 | Knowing Is Not Acting | 表示–行动分离（Agent 安全） | NeurIPS 2026 |
-| 8 | Whose Thoughts? | 表示–行动分离（CoT 安全） | NeurIPS 2026 |
-| 9 | RETINA-SAFE | 医学 LLM 幻觉检测 | MICCAI 2026 |
+| 5 | Composition Collapse | 组合推理评估 | ARR / EMNLP |
+| 6 | Knowing Is Not Acting | 表示–行动分离（Agent 安全） | NeurIPS 2026 |
+| 7 | Whose Thoughts? | 表示–行动分离（CoT 安全） | NeurIPS 2026 |
+| 8 | RETINA-SAFE | 医学 LLM 幻觉检测 | MICCAI 2026 |
