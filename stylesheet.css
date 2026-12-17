@@ -821,14 +821,37 @@ body.life-viewer-open { overflow: hidden; }
   font-size: 14px;
 }
 
-.publication-group-title {
-  margin: 22px 0 8px;
-  font-size: 16px;
-  color: var(--ink);
+.publication-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
 }
 
-.publication-group-title + .publication-list {
+.publication-filters button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.publication-filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.publication-filters + .publication-list,
+.publication-list + .publication-list {
   margin-top: 0;
+}
+
+.publication-list[hidden] {
+  display: none;
 }
 
 .publication-list {

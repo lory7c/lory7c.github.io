@@ -196,8 +196,11 @@
       </h2>
       <p class="section-intro publication-note">* Equal contribution.</p>
 
-      <h3 id="accepted-publications-title" class="publication-group-title">Accepted</h3>
-      <div id="publication-list" class="publication-list" role="region" tabindex="0" aria-labelledby="accepted-publications-title">
+      <div class="publication-filters" role="group" aria-label="Filter publications by status">
+        <button id="accepted-publications-filter" type="button" aria-pressed="true" aria-controls="publication-list">Accepted</button>
+        <button id="submitted-publications-filter" type="button" aria-pressed="false" aria-controls="submitted-publication-list">Under Review / Submitted</button>
+      </div>
+      <div id="publication-list" class="publication-list" role="region" tabindex="0" aria-labelledby="accepted-publications-filter">
         <article class="paper-row featured">
           <a class="paper-visual paper-visual--figure" href="files/latenttriad_iclr2027.pdf?v=20261119" aria-label="Open the LatentTriad paper PDF">
             <img src="images/latenttriad-framework.png" alt="LatentTriad probes declaration, operation, and boundary representations before action to detect malicious agent skills and attribute risk sources" width="1710" height="870" loading="lazy" decoding="async">
@@ -304,8 +307,7 @@
 
       </div>
 
-      <h3 id="submitted-publications-title" class="publication-group-title">Under Review / Submitted</h3>
-      <div class="publication-list" role="region" tabindex="0" aria-labelledby="submitted-publications-title">
+      <div id="submitted-publication-list" class="publication-list" role="region" tabindex="0" aria-labelledby="submitted-publications-filter" hidden>
         <article class="paper-row">
           <a class="paper-visual paper-visual--figure" href="https://arxiv.org/abs/2610.05472" aria-label="Open the Hallucination Across the Reasoning Lifecycle survey on arXiv">
             <img src="images/reasoning-hallucination-survey.png" alt="A research river of reasoning hallucinations: evidence and grounding, inference origins, propagation and monitoring, answer-trace consistency, and selective action" width="1076" height="714" loading="lazy" decoding="async">
@@ -576,6 +578,18 @@
       function updatePublicationWindow() {
         updatePublicationGroups.forEach(function (updateGroup) { updateGroup(); });
       }
+
+      const publicationFilters = Array.from(document.querySelectorAll('.publication-filters button'));
+      publicationFilters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          publicationFilters.forEach(function (filter) {
+            const active = filter === button;
+            filter.setAttribute('aria-pressed', String(active));
+            document.getElementById(filter.getAttribute('aria-controls')).hidden = !active;
+          });
+          updatePublicationWindow();
+        });
+      });
 
       function updateFloatingControls() {
         backToTop.classList.toggle('visible', window.scrollY > 360);
