@@ -828,6 +828,13 @@ body.life-viewer-open { overflow: hidden; }
   margin: 16px 0 10px;
 }
 
+.site-nav-links a[aria-disabled="true"],
+.contact-links a[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+}
+
 .publication-filters button {
   padding: 6px 12px;
   border: 1px solid var(--line);
