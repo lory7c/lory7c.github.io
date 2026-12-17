@@ -49,8 +49,7 @@
 [data-theme="dark"] .sidebar-role,
 [data-theme="dark"] .opportunity,
 [data-theme="dark"] .contact-links a,
-[data-theme="dark"] .contact-links .contact-item,
-[data-theme="dark"] .tag-btn { color: var(--ink); }
+[data-theme="dark"] .contact-links .contact-item { color: var(--ink); }
 [data-theme="dark"] .section-intro,
 [data-theme="dark"] .news-thanks,
 [data-theme="dark"] .research-stage p,
@@ -64,7 +63,6 @@
 [data-theme="dark"] .contact-links .contact-item,
 [data-theme="dark"] .section-title,
 [data-theme="dark"] .current-themes,
-[data-theme="dark"] .tag-btn,
 [data-theme="dark"] .publication-list,
 [data-theme="dark"] .paper-row,
 [data-theme="dark"] .timeline-item,
@@ -72,7 +70,6 @@
 [data-theme="dark"] .contact-links a,
 [data-theme="dark"] .contact-links .contact-item,
 [data-theme="dark"] .current-themes,
-[data-theme="dark"] .tag-btn,
 [data-theme="dark"] .publication-list,
 [data-theme="dark"] .paper-row,
 [data-theme="dark"] .paper-row.featured,
@@ -81,18 +78,14 @@
   background: var(--surface);
 }
 [data-theme="dark"] .contact-links a:hover,
-[data-theme="dark"] .tag-btn:hover,
 [data-theme="dark"] .paper-row:hover { background: #223247; }
 [data-theme="dark"] .contact-links a:hover,
 [data-theme="dark"] .site-nav-links a:hover { color: var(--accent-dark); }
-[data-theme="dark"] .tag-count { background: #30445c; }
-[data-theme="dark"] .tag-btn.active,
 [data-theme="dark"] .footer-cta {
   background: #a3c8f5;
   color: #10243b;
   border-color: #a3c8f5;
 }
-[data-theme="dark"] .tag-btn.active .tag-count { background: rgba(16, 36, 59, 0.12); }
 [data-theme="dark"] .footer-cta:hover { background: #bdd9fb; color: #10243b; }
 [data-theme="dark"] .venue.accepted,
 [data-theme="dark"] .venue.published { color: #a7deb8; background: #203d30; }
