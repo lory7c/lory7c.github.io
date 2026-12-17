@@ -196,7 +196,8 @@
       </h2>
       <p class="section-intro publication-note">* Equal contribution.</p>
 
-      <div id="publication-list" class="publication-list" role="region" aria-label="Publication list, showing up to four papers at a time" aria-live="polite" tabindex="0">
+      <h3 id="accepted-publications-title" class="publication-group-title">Accepted</h3>
+      <div id="publication-list" class="publication-list" role="region" tabindex="0" aria-labelledby="accepted-publications-title">
         <article class="paper-row featured">
           <a class="paper-visual paper-visual--figure" href="files/latenttriad_iclr2027.pdf?v=20261119" aria-label="Open the LatentTriad paper PDF">
             <img src="images/latenttriad-framework.png" alt="LatentTriad probes declaration, operation, and boundary representations before action to detect malicious agent skills and attribute risk sources" width="1710" height="870" loading="lazy" decoding="async">
@@ -301,6 +302,10 @@
           </div>
         </article>
 
+      </div>
+
+      <h3 id="submitted-publications-title" class="publication-group-title">Under Review / Submitted</h3>
+      <div class="publication-list" role="region" tabindex="0" aria-labelledby="submitted-publications-title">
         <article class="paper-row">
           <a class="paper-visual paper-visual--figure" href="https://arxiv.org/abs/2610.05472" aria-label="Open the Hallucination Across the Reasoning Lifecycle survey on arXiv">
             <img src="images/reasoning-hallucination-survey.png" alt="A research river of reasoning hallucinations: evidence and grounding, inference origins, propagation and monitoring, answer-trace consistency, and selective action" width="1076" height="714" loading="lazy" decoding="async">
@@ -503,8 +508,6 @@
   </button>
   <script>
     (function () {
-      const publicationList = document.getElementById('publication-list');
-      const papers = Array.from(document.querySelectorAll('.paper-row'));
       const backToTop = document.getElementById('back-to-top');
 
       function scrollPageByWheel(delta) {
@@ -519,51 +522,59 @@
         }
       }
 
-      publicationList.addEventListener('wheel', function (event) {
-        if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const updatePublicationGroups = Array.from(document.querySelectorAll('.publication-list'), function (publicationList) {
+        const papers = Array.from(publicationList.querySelectorAll('.paper-row'));
 
-        let pageDelta = event.deltaY;
-        if (event.deltaMode === 1) pageDelta *= 16;
-        if (event.deltaMode === 2) pageDelta *= window.innerHeight;
+        publicationList.addEventListener('wheel', function (event) {
+          if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
 
-        const edgeTolerance = 1;
-        const maxScrollTop = Math.max(0, publicationList.scrollHeight - publicationList.clientHeight);
-        const currentScrollTop = Math.min(maxScrollTop, Math.max(0, publicationList.scrollTop));
-        const direction = Math.sign(pageDelta);
-        const remainingListDistance = direction > 0 ? maxScrollTop - currentScrollTop : currentScrollTop;
-        const atExitEdge = remainingListDistance <= edgeTolerance;
-        const crossesExitEdge = Math.abs(pageDelta) > remainingListDistance + edgeTolerance;
+          let pageDelta = event.deltaY;
+          if (event.deltaMode === 1) pageDelta *= 16;
+          if (event.deltaMode === 2) pageDelta *= window.innerHeight;
 
-        if (!atExitEdge && !crossesExitEdge) return;
+          const edgeTolerance = 1;
+          const maxScrollTop = Math.max(0, publicationList.scrollHeight - publicationList.clientHeight);
+          const currentScrollTop = Math.min(maxScrollTop, Math.max(0, publicationList.scrollTop));
+          const direction = Math.sign(pageDelta);
+          const remainingListDistance = direction > 0 ? maxScrollTop - currentScrollTop : currentScrollTop;
+          const atExitEdge = remainingListDistance <= edgeTolerance;
+          const crossesExitEdge = Math.abs(pageDelta) > remainingListDistance + edgeTolerance;
 
-        event.preventDefault();
-        publicationList.scrollTop = direction > 0 ? maxScrollTop : 0;
+          if (!atExitEdge && !crossesExitEdge) return;
 
-        const consumedByList = Math.min(Math.abs(pageDelta), remainingListDistance);
-        const handoffDelta = direction * (Math.abs(pageDelta) - consumedByList);
-        if (handoffDelta) scrollPageByWheel(handoffDelta);
-      }, { passive: false });
+          event.preventDefault();
+          publicationList.scrollTop = direction > 0 ? maxScrollTop : 0;
 
-      let publicationWindowFrame;
+          const consumedByList = Math.min(Math.abs(pageDelta), remainingListDistance);
+          const handoffDelta = direction * (Math.abs(pageDelta) - consumedByList);
+          if (handoffDelta) scrollPageByWheel(handoffDelta);
+        }, { passive: false });
+
+        let publicationWindowFrame;
+        return function updatePublicationWindow() {
+          window.cancelAnimationFrame(publicationWindowFrame);
+          publicationWindowFrame = window.requestAnimationFrame(function () {
+            const windowPapers = papers.slice(0, 4);
+            const listStyle = window.getComputedStyle(publicationList);
+            const rowGap = parseFloat(listStyle.rowGap) || 0;
+            const verticalChrome =
+              (parseFloat(listStyle.paddingTop) || 0) +
+              (parseFloat(listStyle.paddingBottom) || 0) +
+              (parseFloat(listStyle.borderTopWidth) || 0) +
+              (parseFloat(listStyle.borderBottomWidth) || 0);
+            const paperHeight = windowPapers.reduce(function (total, paper) {
+              return total + paper.offsetHeight;
+            }, 0);
+            const gapHeight = Math.max(0, windowPapers.length - 1) * rowGap;
+
+            publicationList.style.setProperty('--publication-window-height', Math.ceil(paperHeight + gapHeight + verticalChrome) + 'px');
+            publicationList.classList.toggle('is-scrollable', papers.length > 4);
+          });
+        };
+      });
+
       function updatePublicationWindow() {
-        window.cancelAnimationFrame(publicationWindowFrame);
-        publicationWindowFrame = window.requestAnimationFrame(function () {
-          const windowPapers = papers.slice(0, 4);
-          const listStyle = window.getComputedStyle(publicationList);
-          const rowGap = parseFloat(listStyle.rowGap) || 0;
-          const verticalChrome =
-            (parseFloat(listStyle.paddingTop) || 0) +
-            (parseFloat(listStyle.paddingBottom) || 0) +
-            (parseFloat(listStyle.borderTopWidth) || 0) +
-            (parseFloat(listStyle.borderBottomWidth) || 0);
-          const paperHeight = windowPapers.reduce(function (total, paper) {
-            return total + paper.offsetHeight;
-          }, 0);
-          const gapHeight = Math.max(0, windowPapers.length - 1) * rowGap;
-
-          publicationList.style.setProperty('--publication-window-height', Math.ceil(paperHeight + gapHeight + verticalChrome) + 'px');
-          publicationList.classList.toggle('is-scrollable', papers.length > 4);
-        });
+        updatePublicationGroups.forEach(function (updateGroup) { updateGroup(); });
       }
 
       function updateFloatingControls() {
