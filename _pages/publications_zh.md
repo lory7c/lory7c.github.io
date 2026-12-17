@@ -145,23 +145,6 @@
 
 ---
 
-## 四、早期探索工作
-
-### 10. Bibliometric Analysis
-
-| 项目 | 内容 |
-|---|---|
-| **英文标题** | Bibliometric Analysis of Physical Education Research in China from 2014 to 2024 |
-| **中文标题** | 2014–2024 年中国体育教育研究文献计量分析 |
-| **作者** | Zhe Yu, H. Zeng, Y. Zhao, X. Zhang, Z. Wang, Y. Tao, M. Yuan, X. Sun |
-| **机构** | Communication University of Zhejiang |
-| **发表** | In *Proceedings of the 2024 7th International Conference on Educational Technology Management*, **ACM**, 2025 |
-| **论文内容（一句话）** | 对 2014–2024 年间中国体育教育研究领域的发文趋势、关键词共现和机构合作进行文献计量分析。 |
-| **核心贡献** | • 系统梳理中国体育教育研究十年发文趋势。<br>• 分析高频关键词共现网络与研究热点演变。<br>• 识别主要研究机构与合作模式。 |
-| **实验效果** | 基于 CNKI/WoS 数据库进行统计分析与可视化，具体量化指标见论文正文。 |
-
----
-
 ## 汇总表
 
 | # | 论文 | 方向 | 投稿目标 |
@@ -175,4 +158,3 @@
 | 7 | Knowing Is Not Acting | 表示–行动分离（Agent 安全） | NeurIPS 2026 |
 | 8 | Whose Thoughts? | 表示–行动分离（CoT 安全） | NeurIPS 2026 |
 | 9 | RETINA-SAFE | 医学 LLM 幻觉检测 | MICCAI 2026 |
-| 10 | Bibliometric Analysis | 文献计量（早期工作） | ACM 2025 |

@@ -213,42 +213,6 @@ My longer-term goal is to understand **environment–verifier–memory co-evolut
 </div>
 </div>
 
-<div class="paper-card">
-<a class="paper-thumb" href="https://www.mdpi.com/2079-9292/15/13/2806"><img src="/images/iot-tiered-storage-framework.png" alt="Metadata-coordinated tiered off-chain IoT storage architecture" style="width:100%;height:100%;object-fit:contain;"></a>
-<div class="paper-content">
-<div class="paper-title"><a href="https://www.mdpi.com/2079-9292/15/13/2806">Scalable and Trusted Metadata-Coordinated Tiered Off-Chain Storage with Dynamic On-Chain Mapping for Recovery-Safe and Low-Latency IoT Data Management</a></div>
-<div class="paper-authors">Weiping Yu*, Weihan Wang*, Mingyuan Yan, Keyang He, <strong>Zhe Yu</strong>, Wenpeng Xing, Liyuan Liu, Meng Han</div>
-<div class="paper-desc">Coordinates adaptive tiered storage, batched on-chain mapping, and rollback-safe recovery for auditable IoT data migration, reducing access latency and metadata transactions in simulation.</div>
-<div class="paper-meta">
-<span class="paper-badge published">Electronics (MDPI), 2026</span>
-<span class="paper-links"><a href="/files/electronics_iot_offchain.pdf">[PDF]</a> <a href="https://www.mdpi.com/2079-9292/15/13/2806">[Publisher]</a></span>
-</div>
-</div>
-</div>
-
-<div class="paper-card">
-<div class="paper-thumb" style="background: linear-gradient(135deg, #4a148c, #6a1b9a);">Optics</div>
-<div class="paper-content">
-<div class="paper-title"><a href="https://doi.org/10.1016/j.optcom.2025.131688">Orthogonal salinity and temperature detection via paralleled dual all-fiber interferometers</a></div>
-<div class="paper-authors">F. Zhou, C. Chang, Q. Chang, H. Zhang, <strong>Zhe Yu</strong>, W. Liu, J. Li, J. Yang</div>
-<div class="paper-desc">Orthogonal salinity and temperature detection using parallel dual all-fiber interferometers.</div>
-<div class="paper-meta">
-<span class="paper-badge published">Optics Communications, 2025</span>
-<span class="paper-links"><a href="https://doi.org/10.1016/j.optcom.2025.131688">[DOI]</a></span>
-</div>
-</div>
-</div>
-
-<div class="paper-card">
-<div class="paper-thumb" style="background: linear-gradient(135deg, #5d4037, #795548);">Biblio</div>
-<div class="paper-content">
-<div class="paper-title"><a href="https://doi.org/10.1145/3711403.3711421">Bibliometric analysis of physical education research in China from 2014 to 2024</a></div>
-<div class="paper-authors"><strong>Zhe Yu</strong>, H. Zeng, Y. Zhao, X. Zhang, Z. Wang, Y. Tao, M. Yuan, X. Sun</div>
-<div class="paper-desc">A bibliometric analysis of physical education research trends, keyword co-occurrence, and institutional collaboration in China over a decade.</div>
-<div class="paper-meta">
-<span class="paper-badge published">ACM ICETM, 2025</span>
-<span class="paper-links"><a href="https://doi.org/10.1145/3711403.3711421">[DOI]</a></span>
-</div>
 </div>
 </div>
 
